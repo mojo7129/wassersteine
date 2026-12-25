@@ -1,0 +1,110 @@
+/* heft-viewer: fuellt die ganze flaeche, der mini player bleibt unten links */
+#viewer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    outline: none;
+}
+
+#viewer[hidden] {
+    display: none;
+}
+
+/* solange ein heft offen ist, ist der rest der seite weg */
+body.lesen {
+    overflow: hidden;
+}
+
+body.lesen > *:not(#viewer):not(#player) {
+    visibility: hidden;
+}
+
+.viewerleiste {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 44px;
+    padding: 0 12px;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    font-size: 14px;
+}
+
+.viewerleiste.blaettern {
+    justify-content: center;
+    height: 56px;
+    padding-bottom: 12px;
+    box-sizing: border-box;
+}
+
+.viewerleiste a,
+.viewerleiste button {
+    min-width: 44px;
+    padding: 0 6px;
+    border: none;
+    background: none;
+    font: inherit;
+    line-height: 44px;
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.viewerleiste button:disabled {
+    color: gray;
+    cursor: default;
+}
+
+/* breit genug fuer "10/14", damit nichts springt */
+#viewerZahl {
+    min-width: 72px;
+}
+
+#viewerSeite {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#viewerBild {
+    display: block;
+    box-sizing: border-box;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+    border: 1px solid black;
+    cursor: pointer;
+    /* zoomen mit zwei fingern geht, doppeltippen blaettert nur */
+    touch-action: manipulation;
+}
+
+/* handy hochkant: blaettern nach rechts, links sitzt der player */
+@media (max-width: 500px) {
+    .viewerleiste.blaettern {
+        justify-content: flex-end;
+    }
+}
+
+/* handy quer: seite in lesbarer breite, dafuer scrollen */
+@media (max-height: 500px) {
+    #viewerSeite {
+        display: block;
+        overflow-y: auto;
+    }
+
+    #viewerBild {
+        width: 100%;
+        max-width: 600px;
+        max-height: none;
+        margin: 0 auto;
+    }
+}
