@@ -7,11 +7,11 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
-        <link rel="stylesheet" href="src/style.css">
-        <link rel="stylesheet" href="src/viewer.css">
+        <link rel="stylesheet" href="src/style.css?v=2">
+        <link rel="stylesheet" href="src/viewer.css?v=2">
     </head>
     <body>
-         <a href="oh!.html"> 
+         <a href="#oh" id="logo"> 
             <img src="src/logo_november.png" alt="logo" />
         </a> 
 
@@ -30,10 +30,21 @@
             <img class="slide" src="src/bild5.png" alt="Bild 5">
             <img class="slide" src="src/bild6.png" alt="Bild 6">
         </div>
+        <!-- oh! erscheint beim klick aufs logo -->
+        <div class="textblock" id="ohText" hidden>
+            <p>
+              jeder <br>
+              braucht<br>
+              jeden
+            </p>
+        </div>
+
         <audio id="bgMusic" loop>
           <source src="src/ivj_wassersteine.mp3" type="audio/mpeg">
           Dein Browser unterstützt kein Audio.
         </audio>
+        <!-- computerstimme fuer oh! -->
+        <audio id="stimme" src="src/oh_jeder_braucht_jeden.mp3" preload="auto" loop></audio>
         <!-- musik/diashow button -->
         <button id="musicButton">beruehren</button>
 
@@ -60,9 +71,11 @@
             </div>
         </div>
 
-        <script src="src/audio.js"></script>
-        <script src="src/player.js"></script>
-        <script src="src/viewer.js"></script>
+        <script src="src/audio.js?v=2"></script>
+        <script src="src/stimme.js?v=2"></script>
+        <script src="src/player.js?v=2"></script>
+        <script src="src/viewer.js?v=2"></script>
+        <script src="src/oh.js?v=2"></script>
 
        
     </body>

@@ -1,32 +1,37 @@
-// mini player: pause/play und lautstaerke fuer die musik aus audio.js
+// mini player: pause/play und lautstaerke fuer musik und stimme
 const player = document.getElementById('player');
 const playerPause = document.getElementById('playerPause');
 const playerLeiser = document.getElementById('playerLeiser');
 const playerLauter = document.getElementById('playerLauter');
 
-// beschriftung folgt der musik, auch wenn z.B. das handy sie anhaelt
-audio.addEventListener('play', () => {
-    player.hidden = false;
-    playerPause.textContent = '[pause]';
-});
+// beschriftung folgt dem ton, auch wenn z.B. das handy ihn anhaelt
+function playerAktualisieren() {
+    const laeuft = !audio.paused || !stimme.paused;
+    if (laeuft) player.hidden = false;
+    playerPause.textContent = laeuft ? '[pause]' : '[play]';
+}
 
-audio.addEventListener('pause', () => {
-    playerPause.textContent = '[play]';
+[audio, stimme].forEach(ton => {
+    ton.addEventListener('play', playerAktualisieren);
+    ton.addEventListener('pause', playerAktualisieren);
 });
 
 playerPause.addEventListener('click', () => {
-    if (audio.paused) {
+    if (audio.paused && stimme.paused) {
         audio.play();
+        if (stimmeAktiv) stimme.play();
     } else {
         audio.pause();
+        stimme.pause();
     }
 });
 
 function lautstaerkeAendern(schritt) {
-    const neu = Math.round((audio.volume + schritt) * 10) / 10;
-    audio.volume = Math.min(1, Math.max(0, neu));
-    playerLeiser.disabled = audio.volume === 0;
-    playerLauter.disabled = audio.volume === 1;
+    const neu = Math.round((lautstaerke + schritt) * 10) / 10;
+    lautstaerke = Math.min(1, Math.max(0, neu));
+    lautstaerkeSetzen();
+    playerLeiser.disabled = lautstaerke === 0;
+    playerLauter.disabled = lautstaerke === 1;
 }
 
 playerLeiser.addEventListener('click', () => lautstaerkeAendern(-0.1));
