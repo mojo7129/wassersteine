@@ -5,7 +5,6 @@ const slides = document.querySelectorAll('.slide');
 let slideIndex = -1;
 let slideInterval;
 
-audio.volume = 0.5;
 
 function showSlides() {
     slides.forEach(slide => slide.style.display = 'none');
@@ -13,10 +12,14 @@ function showSlides() {
     slides[slideIndex].style.display = 'block';
 }
 
-// button klick
+// musik, links und diashow starten: per button oder per klick aufs logo
 const linkleiste = document.querySelector('.linkleiste');
-button.addEventListener('click', () => {
-    audio.play();
+let gestartet = false;
+
+function starten() {
+    if (gestartet) return;
+    gestartet = true;
+    audio.play().catch(() => {});
     button.style.display = 'none';
     slideshow.style.display = 'block';  // Slideshow anzeigen
     linkleiste.style.display = 'flex'; // linkleiste anzeigen
@@ -25,10 +28,6 @@ button.addEventListener('click', () => {
     // Slideshow starten
     showSlides(); // erste Anzeige
     slideInterval = setInterval(showSlides, 1000);
-    
+}
 
-});
-
-
-
-
+button.addEventListener('click', starten);

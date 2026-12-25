@@ -27,6 +27,7 @@ function zeigeSeite(nummer) {
     const anzahl = HEFTE[heft].seiten;
     if (nummer < 1 || nummer > anzahl) return;
     seite = nummer;
+    stimmeAus();
     viewerBild.src = bildPfad(seite);
     viewerBild.alt = `wassersteine ${heft}, seite ${seite}`;
     viewerZahl.textContent = `${seite}/${anzahl}`;
@@ -53,6 +54,7 @@ function adresseLesen() {
     } else if (heft) {
         const link = document.querySelector(`.linkleiste a[href="#${heft}"]`);
         heft = null;
+        stimmeAus();
         viewer.hidden = true;
         document.body.classList.remove('lesen');
         link.focus({ preventScroll: true });
@@ -80,6 +82,12 @@ document.getElementById('viewerZu').addEventListener('click', schliessen);
 // linke bildhaelfte zurueck, rechte vor. nicht wenn reingezoomt ist
 viewerBild.addEventListener('click', e => {
     if (window.visualViewport && window.visualViewport.scale > 1.05) return;
+    // versteckt: auf "oh! jeder braucht jeden" spricht beim ersten klick die
+    // stimme, erst der naechste klick blaettert
+    if (heft === 'eins' && seite === 8 && !stimmeAktiv) {
+        stimmeAn();
+        return;
+    }
     const r = viewerBild.getBoundingClientRect();
     zeigeSeite(e.clientX < r.left + r.width / 2 ? seite - 1 : seite + 1);
 });
