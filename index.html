@@ -8,6 +8,7 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="src/style.css">
+        <link rel="stylesheet" href="src/viewer.css">
     </head>
     <body>
          <a href="oh!.html"> 
@@ -15,9 +16,9 @@
         </a> 
 
         <div class="linkleiste" style="display: none;">
-            <a href="wassersteine_eins.pdf" target="_blank" >eins</a>
-            <a href="wassersteine_zwei.pdf" target="_blank" >zwei</a>
-            <a href="wassersteine_drei.pdf" target="_blank" id="dreiButton">drei</a>
+            <a href="#eins" >eins</a>
+            <a href="#zwei" >zwei</a>
+            <a href="#drei" id="dreiButton">drei</a>
             <a href="#" class="grau" >vier(wip)</a>
         </div>
 
@@ -43,8 +44,25 @@
             <button type="button" id="playerLauter" class="lautstaerke" aria-label="lauter">[+]</button>
         </div>
 
+        <!-- heft-viewer -->
+        <div id="viewer" role="dialog" tabindex="-1" hidden>
+            <div class="viewerleiste">
+                <a id="viewerPdf" href="#" target="_blank">[pdf]</a>
+                <button type="button" id="viewerZu" aria-label="schliessen">[x]</button>
+            </div>
+            <div id="viewerSeite">
+                <img id="viewerBild" alt="">
+            </div>
+            <div class="viewerleiste blaettern">
+                <button type="button" id="viewerZurueck" aria-label="seite zurueck">[&lt;]</button>
+                <span id="viewerZahl" aria-live="polite"></span>
+                <button type="button" id="viewerVor" aria-label="seite vor">[&gt;]</button>
+            </div>
+        </div>
+
         <script src="src/audio.js"></script>
         <script src="src/player.js"></script>
+        <script src="src/viewer.js"></script>
 
        
     </body>
