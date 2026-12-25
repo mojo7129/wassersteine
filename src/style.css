@@ -196,3 +196,15 @@ img {
         display: none;
     }
 }
+
+/* oh!-knopf direkt ueber dem text statt fest im fenster.
+   feste hoehe, damit der text nicht hochspringt wenn der knopf verschwindet */
+.ohknopf {
+    height: 34px;
+    margin-bottom: 24px;
+}
+
+.ohknopf #musicButton {
+    position: static;
+    transform: none;
+}
