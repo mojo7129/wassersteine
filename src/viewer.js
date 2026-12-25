@@ -85,7 +85,7 @@ viewerBild.addEventListener('click', e => {
     // versteckt: auf "oh! jeder braucht jeden" spricht beim ersten klick die
     // stimme, erst der naechste klick blaettert
     if (heft === 'eins' && seite === 8 && !stimmeAktiv) {
-        stimmeAn();
+        stimmeAn(0.63); // stille am anfang der datei ueberspringen
         return;
     }
     const r = viewerBild.getBoundingClientRect();
