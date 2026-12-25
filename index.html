@@ -36,7 +36,15 @@
         <!-- musik/diashow button -->
         <button id="musicButton">beruehren</button>
 
+        <!-- mini player, erscheint sobald die musik laeuft -->
+        <div id="player" hidden>
+            <button type="button" id="playerPause">[pause]</button>
+            <button type="button" id="playerLeiser" class="lautstaerke" aria-label="leiser">[-]</button>
+            <button type="button" id="playerLauter" class="lautstaerke" aria-label="lauter">[+]</button>
+        </div>
+
         <script src="src/audio.js"></script>
+        <script src="src/player.js"></script>
 
        
     </body>
