@@ -9,10 +9,11 @@ function lautstaerkeSetzen() {
     stimme.volume = lautstaerke;
 }
 
-function stimmeAn() {
+// ab: startstelle in sekunden
+function stimmeAn(ab = 0) {
     stimmeAktiv = true;
     lautstaerkeSetzen();
-    stimme.currentTime = 0;
+    stimme.currentTime = ab;
     stimme.play().catch(() => {});
 }
 
