@@ -202,3 +202,24 @@ body.oh .linkleiste,
 body.oh .slideshow-container {
     display: none !important;
 }
+
+/* zuletzt aktualisiert, unten rechts auf hoehe vom player */
+#stand {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    line-height: 44px;
+    background: white;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    font-size: 8px;
+    color: gray;
+}
+
+/* handy quer: ans seitenende, sonst liegt es auf der diashow */
+@media (max-height: 500px) {
+    #stand {
+        position: static;
+        margin: 0 12px 12px;
+        text-align: right;
+    }
+}
