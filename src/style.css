@@ -223,3 +223,23 @@ body.oh .slideshow-container {
         text-align: right;
     }
 }
+
+/* rechner: logo, links und diashow enger zusammen. handy bleibt wie es ist */
+@media (min-width: 801px) and (min-height: 501px) {
+    body:not(.oh) #logo img {
+        margin-bottom: 10px;
+    }
+
+    .linkleiste {
+        margin-top: 20px;
+        margin-bottom: 40px;
+    }
+
+    .slideshow-container {
+        margin-top: 0;
+    }
+
+    .slide {
+        margin-top: 0;
+    }
+}
