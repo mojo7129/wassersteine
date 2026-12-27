@@ -68,6 +68,7 @@ body.lesen > *:not(#viewer):not(#player) {
 }
 
 #viewerSeite {
+    position: relative;
     flex: 1;
     min-height: 0;
     display: flex;
@@ -107,4 +108,50 @@ body.lesen > *:not(#viewer):not(#player) {
         max-height: none;
         margin: 0 auto;
     }
+}
+
+/* heft zwei, seite 2: unsichtbare knoepfe ueber den gezeichneten kaestchen.
+   die flaeche liegt genau auf dem bild (kreuze.js), 1em = breite der seite */
+#kreuze {
+    position: absolute;
+    pointer-events: none;
+}
+
+#kreuze[hidden] {
+    display: none;
+}
+
+#kreuze button {
+    position: absolute;
+    width: 14%;
+    height: 9.9%;
+    transform: translate(-50%, -50%);
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    font-size: 0.07em;
+    line-height: 1;
+    color: black;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+#kreuzAlles {
+    left: 23.21%;
+    top: 73.28%;
+}
+
+#kreuzNichts {
+    left: 77.93%;
+    top: 77.63%;
+}
+
+/* das X fuellt sein schriftfeld nicht ganz, darum minimal verschoben */
+#kreuze button[aria-pressed="true"]::before {
+    content: 'X';
+    position: relative;
+    left: 0.0625em;
+    top: 0.0625em;
 }

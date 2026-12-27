@@ -28,6 +28,7 @@ function zeigeSeite(nummer) {
     if (nummer < 1 || nummer > anzahl) return;
     seite = nummer;
     stimmeAus();
+    document.getElementById('kreuze').hidden = true;
     viewerBild.src = bildPfad(seite);
     viewerBild.alt = `wassersteine ${heft}, seite ${seite}`;
     viewerZahl.textContent = `${seite}/${anzahl}`;
