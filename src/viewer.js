@@ -28,6 +28,11 @@ function zeigeSeite(nummer) {
     if (nummer < 1 || nummer > anzahl) return;
     seite = nummer;
     stimmeAus();
+    // versteckt: auf "oh! jeder braucht jeden" spricht die stimme, sobald man
+    // hinblaettert. nicht wenn jemand den ton auf pause gestellt hat
+    if (heft === 'eins' && seite === 8 && !(gestartet && audio.paused)) {
+        stimmeAn(0.63); // stille am anfang der datei ueberspringen
+    }
     document.getElementById('kreuze').hidden = true;
     viewerBild.src = bildPfad(seite);
     viewerBild.alt = `wassersteine ${heft}, seite ${seite}`;
@@ -83,12 +88,6 @@ document.getElementById('viewerZu').addEventListener('click', schliessen);
 // linke bildhaelfte zurueck, rechte vor. nicht wenn reingezoomt ist
 viewerBild.addEventListener('click', e => {
     if (window.visualViewport && window.visualViewport.scale > 1.05) return;
-    // versteckt: auf "oh! jeder braucht jeden" spricht beim ersten klick die
-    // stimme, erst der naechste klick blaettert
-    if (heft === 'eins' && seite === 8 && !stimmeAktiv) {
-        stimmeAn(0.63); // stille am anfang der datei ueberspringen
-        return;
-    }
     const r = viewerBild.getBoundingClientRect();
     zeigeSeite(e.clientX < r.left + r.width / 2 ? seite - 1 : seite + 1);
 });
