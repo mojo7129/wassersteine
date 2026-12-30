@@ -30,7 +30,7 @@ function zeigeSeite(nummer) {
     stimmeAus();
     // versteckt: auf "oh! jeder braucht jeden" spricht die stimme, sobald man
     // hinblaettert. nicht wenn jemand den ton auf pause gestellt hat
-    if (heft === 'eins' && seite === 8 && !(gestartet && audio.paused)) {
+    if (heft === 'eins' && seite === 8 && !(musikAn && gestartet && audio.paused)) {
         stimmeAn(0.63); // stille am anfang der datei ueberspringen
     }
     document.getElementById('kreuze').hidden = true;

@@ -15,11 +15,13 @@ function showSlides() {
 // musik, links und diashow starten: per button oder per klick aufs logo
 const linkleiste = document.querySelector('.linkleiste');
 let gestartet = false;
+// ohne <source> in der index.html ist die musik abgeschaltet
+const musikAn = audio.querySelector('source') !== null;
 
 function starten() {
     if (gestartet) return;
     gestartet = true;
-    audio.play().catch(() => {});
+    if (musikAn) audio.play().catch(() => {});
     button.style.display = 'none';
     slideshow.style.display = 'block';  // Slideshow anzeigen
     linkleiste.style.display = 'flex'; // linkleiste anzeigen

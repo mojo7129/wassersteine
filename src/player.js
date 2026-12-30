@@ -8,6 +8,8 @@ const playerLauter = document.getElementById('playerLauter');
 function playerAktualisieren() {
     const laeuft = !audio.paused || !stimme.paused;
     if (laeuft) player.hidden = false;
+    // ohne musik gibt es nur etwas zu steuern, solange die stimme dran ist
+    if (!musikAn && !stimmeAktiv) player.hidden = true;
     playerPause.textContent = laeuft ? '[pause]' : '[play]';
 }
 
@@ -18,7 +20,7 @@ function playerAktualisieren() {
 
 playerPause.addEventListener('click', () => {
     if (audio.paused && stimme.paused) {
-        audio.play();
+        if (musikAn) audio.play();
         if (stimmeAktiv) stimme.play();
     } else {
         audio.pause();

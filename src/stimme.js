@@ -21,6 +21,7 @@ function stimmeAus() {
     stimmeAktiv = false;
     lautstaerkeSetzen();
     stimme.pause();
+    playerAktualisieren();
 }
 
 lautstaerkeSetzen();
